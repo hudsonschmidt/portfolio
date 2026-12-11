@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # Daily redeploy so the bundled content snapshot picks up database edits
+  schedule:
+    - cron: '17 9 * * *'
 
 permissions:
   contents: read
@@ -27,6 +30,24 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
+
+      # Pages render instantly from frontend/data/*.json, then refresh from the
+      # live API. Pull the latest content into that snapshot before deploying.
+      # The API sleeps on Render's free tier, so allow time for it to wake.
+      # If a fetch fails, the committed snapshot is deployed as-is.
+      - name: Refresh content snapshot
+        run: |
+          for name in projects experience resume photography; do
+            tmp="$(mktemp)"
+            if curl -fsS --retry 5 --retry-delay 15 --retry-all-errors --max-time 120 \
+                 "https://hudsonschmidt.onrender.com/${name}/" -o "$tmp" \
+               && python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); assert isinstance(d, list) and d' "$tmp"; then
+              mv "$tmp" "frontend/data/${name}.json"
+              echo "Refreshed ${name}.json"
+            else
+              echo "::warning::Could not refresh ${name}.json; deploying the committed snapshot"
+            fi
+          done
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

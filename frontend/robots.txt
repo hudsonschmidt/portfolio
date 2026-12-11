@@ -53,3 +53,5 @@ Disallow: /
 
 User-agent: ImagesiftBot
 Disallow: /
+
+Sitemap: https://www.hudsonschmidt.com/sitemap.xml

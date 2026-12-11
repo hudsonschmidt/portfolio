@@ -1,83 +1,72 @@
-// Resume page functionality
-document.addEventListener('DOMContentLoaded', function() {
-    loadDocuments();
-});
-
-let docLinks = [];
-
-async function loadDocuments() {
-    const loadingMessage = document.getElementById('loading-message');
-    const errorMessage = document.getElementById('error-message');
-    const docContainer = document.getElementById('doc-container');
-    const noResumeMessage = document.getElementById('no-resume-message');
-
-    try {
-        const response = await fetch(`${API_BASE}/resume/`);
-
-        if (!response.ok) {
-            throw new Error(`API error: ${response.status} ${response.statusText}`);
-        }
-
-        docLinks = await response.json();
-
-        if (loadingMessage) {
-            loadingMessage.style.display = 'none';
-        }
-
-        if (docLinks && docLinks.length > 0) {
-            showDocument(0);
-            docContainer.style.display = 'block';
-            initTabs();
-        } else {
-            noResumeMessage.style.display = 'block';
-        }
-
-    } catch (err) {
-        console.error('Failed to load documents:', err);
-        if (loadingMessage) {
-            loadingMessage.style.display = 'none';
-        }
-        if (errorMessage) {
-            errorMessage.style.display = 'block';
-            errorMessage.textContent = `Failed to load documents: ${err.message}`;
-        }
-    }
-}
+// Resume page: the API returns [resume, cv], each {link, last_updated}.
+let documents = [];
 
 function showDocument(index) {
-    const docEmbed = document.getElementById('doc-embed');
-    const docDownload = document.getElementById('doc-download');
-    const docUpdated = document.getElementById('doc-updated');
-    const entry = Array.isArray(docLinks) ? docLinks[index] : docLinks;
+    const entry = documents[index];
+    if (!entry) return;
 
-    // Entries are objects ({link, last_updated}) but may be plain URL
-    // strings if an older backend version is still deployed.
-    const url = typeof entry === 'string' ? entry : entry && entry.link;
-    const lastUpdated = (entry && entry.last_updated) || '';
+    // Entries are {link, last_updated}, but may be bare URL strings if an
+    // older backend version is still deployed.
+    const url = typeof entry === 'string' ? entry : entry.link;
+    const updated = (entry && entry.last_updated) || '';
+    const label = index === 0 ? 'Resume' : 'CV';
 
-    if (url && docEmbed) {
-        docEmbed.src = url;
-    }
-    if (url && docDownload) {
-        docDownload.href = url;
-    }
-    if (docUpdated) {
-        docUpdated.textContent = lastUpdated ? `Last updated: ${lastUpdated}` : '';
-        docUpdated.style.display = lastUpdated ? 'block' : 'none';
-    }
+    const frame = document.getElementById('doc-frame');
+    frame.title = `${label} (PDF)`;
+    frame.src = `${url}#view=FitH`;
+
+    document.getElementById('doc-open').href = url;
+    document.getElementById('doc-open-mobile').href = url;
+
+    const meta = document.getElementById('doc-updated');
+    meta.textContent = updated ? `Last updated ${updated}` : '';
+    meta.hidden = !updated;
+
+    document.querySelectorAll('[role="tab"]').forEach((tab) => {
+        const selected = Number(tab.dataset.index) === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+    });
 }
 
 function initTabs() {
-    const tabs = document.querySelectorAll('.doc-tab');
-
-    tabs.forEach(tab => {
-        tab.addEventListener('click', function() {
-            const index = parseInt(this.dataset.index);
-
-            tabs.forEach(t => t.classList.remove('doc-tab--active'));
-            this.classList.add('doc-tab--active');
-
-            showDocument(index);
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    tabs.forEach((tab, i) => {
+        tab.hidden = !documents[Number(tab.dataset.index)];
+        tab.addEventListener('click', () => showDocument(Number(tab.dataset.index)));
+        tab.addEventListener('keydown', (e) => {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+            next.focus();
+            next.click();
         });
     });
 }
+
+let tabsReady = false;
+
+loadContent('resume', {
+    render(data) {
+        documents = data;
+        if (!documents.length) {
+            showError('resume', 'No documents are posted right now. Reach me on', {
+                href: 'https://www.linkedin.com/in/hudson-schmidt',
+                text: 'LinkedIn',
+            });
+            return;
+        }
+        if (!tabsReady) {
+            initTabs();
+            tabsReady = true;
+        }
+        const selected = document.querySelector('[role="tab"][aria-selected="true"]');
+        showDocument(selected ? Number(selected.dataset.index) : 0);
+        document.getElementById('doc-view').hidden = false;
+    },
+    onError() {
+        showError('resume', 'The resume couldn’t load. Refresh the page, or reach me on', {
+            href: 'https://www.linkedin.com/in/hudson-schmidt',
+            text: 'LinkedIn',
+        });
+    },
+});

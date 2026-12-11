@@ -2,127 +2,162 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hudson Schmidt</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hudson Schmidt – Networks &amp; Security, Cal Poly</title>
+    <meta name="description" content="Computer science student at Cal Poly San Luis Obispo focused on networks and cybersecurity. Open to Summer 2027 network engineering internships.">
+    <link rel="canonical" href="https://www.hudsonschmidt.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hudson Schmidt">
+    <meta property="og:description" content="Computer science student at Cal Poly focused on networks and cybersecurity. Open to Summer 2027 network engineering internships.">
+    <meta property="og:url" content="https://www.hudsonschmidt.com/">
+    <meta property="og:image" content="https://www.hudsonschmidt.com/images/home/hero-wide-1600.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#F0F2EF">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=4">
+    <link rel="preload" as="image" href="/images/home/hero-wide-1600.jpg" imagesrcset="/images/home/hero-wide-1600.jpg 1600w, /images/home/hero-wide-2400.jpg 2400w" imagesizes="100vw" media="(min-width: 701px)">
+    <link rel="preload" as="image" href="/images/home/hero-tall-1080.jpg" media="(max-width: 700px)">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Hudson Schmidt",
+        "url": "https://www.hudsonschmidt.com/",
+        "image": "https://www.hudsonschmidt.com/images/home/hero-wide-1600.jpg",
+        "jobTitle": "Computer Science Student",
+        "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "California Polytechnic State University, San Luis Obispo"
+        },
+        "knowsAbout": ["Computer networking", "Network security", "Cybersecurity"],
+        "sameAs": [
+            "https://www.linkedin.com/in/hudson-schmidt",
+            "https://github.com/hudsonschmidt"
+        ]
+    }
+    </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="/">Hudson Schmidt</a>
-            <button class="navbar-toggler" type="button" id="navToggler" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="wordmark" href="/">Hudson Schmidt</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
             </button>
-            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/experience/">Experience</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/projects/">Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/education/">Education</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/photography/">Photography</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/resume/">Resume</a>
-                    </li>
-                </ul>
-            </div>
-            <div class="d-flex">
-                <a id="profile" class="nav-link" href="https://www.linkedin.com/in/hudson-schmidt" target="_blank" rel="noopener noreferrer">
-                    <img src="images/linkedin.png" alt="LinkedIn Logo" width="30" height="30" class="rounded-circle">
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Main Content -->
-    <div id="app" class="container-fluid">
-        <!-- Hero Section -->
-        <div class="jumbotron jumbotron-fluid mt-5">
-            <div id="header" class="container">
-                <h1 class="display-4">Hudson Schmidt</h1>
-                <p class="lead">Student at Cal Poly San Luis Obispo</p>
-                <p class="lead">Pursuing a blended B.S. + M.S. in Computer Science with an emphasis in Cybersecurity/Networks</p>
-            </div>
-        </div>
-
-        <!-- Availability -->
-        <div class="availability-band">
-            <aside class="availability" aria-label="Internship availability">
-                <p class="availability-status"><span class="availability-dot" aria-hidden="true"></span>Open to Summer 2027 internships</p>
-                <p class="availability-text">I’m looking for a <strong>Network Engineering</strong> internship next summer, specifically in:</p>
-                <ul class="availability-tags">
-                    <li>Network Deployment &amp; Implementation</li>
-                    <li>Enterprise &amp; Campus Networks</li>
-                    <li>Data Center Networks</li>
-                </ul>
-                <a class="availability-link" href="https://www.linkedin.com/in/hudson-schmidt" target="_blank" rel="noopener noreferrer">Let’s connect on LinkedIn →</a>
-            </aside>
-        </div>
-
-        <!-- About Section -->
-        <div class="row">
-            <div id="column-0" class="col-sm-12">
-                <h3>About Me</h3>
-                <p>I'm a Computer Science student in Cal Poly's Blended B.S. + M.S. program, focused on networks and cybersecurity. Security is the ultimate puzzle to me, and I like it most when solving it protects real people.</p>
-                <p>That's shown up in everything I've worked on:</p>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
                 <ul>
-                    <li>Homebound: a personal safety app I founded and shipped on iOS and watchOS. If you don't check in from a trip, your contacts are alerted automatically.</li>
-                    <li>Fuzzing research at the University of Utah: parallelized OGHarn's harness generator, doubling code coverage in a third of the time.</li>
-                    <li>IoT privacy research: how encrypted smart-home traffic still reveals what's happening inside a home. This is now my senior project and master's thesis.</li>
+                    <li><a href="/experience/"><span class="led" aria-hidden="true"></span>Experience</a></li>
+                    <li><a href="/projects/"><span class="led" aria-hidden="true"></span>Projects</a></li>
+                    <li><a href="/education/"><span class="led" aria-hidden="true"></span>Education</a></li>
+                    <li><a href="/photography/"><span class="led" aria-hidden="true"></span>Photography</a></li>
+                    <li><a href="/resume/"><span class="led" aria-hidden="true"></span>Resume</a></li>
                 </ul>
-                <p>Outside of class, I'm building a home lab and working toward Security+ and CCNA. I'm happiest doing hands-on network work: designing it, building it, cabling it, and keeping it running.</p>
-                <p>Looking for Summer 2027 network engineering internships in California.</p>
+            </nav>
+            <div class="header-social">
+                <a class="icon-link" href="https://www.linkedin.com/in/hudson-schmidt" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                </a>
+                <a class="icon-link" href="https://github.com/hudsonschmidt" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>
+                </a>
             </div>
         </div>
+    </header>
 
-        <div class="card-grid">
-            <div class="card">
-                <a href="/experience/">
-                <img src="images/experience.JPG" alt="Experience" />
-                </a>
-                <p class="label">Experience</p> 
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-name">
+            <picture>
+                <source media="(max-width: 700px)" srcset="/images/home/hero-tall-1080.jpg">
+                <img class="hero__img"
+                     src="/images/home/hero-wide-1600.jpg"
+                     srcset="/images/home/hero-wide-1600.jpg 1600w, /images/home/hero-wide-2400.jpg 2400w"
+                     sizes="100vw"
+                     width="1600" height="1000"
+                     alt="Hudson sitting on a red rock ledge, looking out over a wide green valley and layered mountains under a cloudy sky"
+                     fetchpriority="high">
+            </picture>
+            <div class="wrap hero__content">
+                <h1 class="hero__name" id="hero-name"><span>Hudson</span> <span>Schmidt</span></h1>
+                <p class="hero__line">Computer science student at Cal Poly San Luis Obispo, focused on networks and cybersecurity.</p>
             </div>
-            <div class="card">
-                <a href="/projects/">
-                <img src="images/hbfull.png" alt="Projects" />
-                </a>
-                <p class="label">Projects</p>
+        </section>
+
+        <section class="status" aria-labelledby="status-title">
+            <div class="wrap status__grid">
+                <div>
+                    <h2 class="status__state" id="status-title"><span class="led led--on" aria-hidden="true"></span>Open to Summer 2027 internships</h2>
+                    <p class="status__text">I’m looking for a <strong>network engineering</strong> internship in California next summer, specifically in:</p>
+                    <ul class="tape-list">
+                        <li>Network deployment &amp; implementation</li>
+                        <li>Enterprise &amp; campus networks</li>
+                        <li>Data center networks</li>
+                    </ul>
+                </div>
+                <div class="button-row">
+                    <a class="button button--solid" href="/resume/">View resume</a>
+                    <a class="button button--line" href="https://www.linkedin.com/in/hudson-schmidt" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+                </div>
             </div>
-            <div class="card">
-                <a href="/education/">
-                <img src="images/calpoly.jpg" alt="Education" />
-                </a>
-                <p class="label">Education</p>
+        </section>
+
+        <section class="wrap band band--first" aria-labelledby="about-title">
+            <div class="rail-row">
+                <h2 class="section-title" id="about-title">About</h2>
+                <div class="prose">
+                    <p>I’m a computer science student in Cal Poly’s blended B.S. + M.S. program, focused on networks and cybersecurity. Security is the ultimate puzzle to me, and I like it most when solving it protects real people.</p>
+                    <p>That’s shown up in everything I’ve worked on:</p>
+                    <ul class="highlight-list">
+                        <li>
+                            <a href="/projects/#homebound">Homebound</a>
+                            <p>A personal safety app I founded and shipped on iOS and watchOS. If you don’t check in from a trip, your contacts are alerted automatically.</p>
+                        </li>
+                        <li>
+                            <a href="/projects/#ogharn-multiprocessing">Fuzzing research at the University of Utah</a>
+                            <p>Parallelized OGHarn’s harness generator, doubling code coverage in a third of the time.</p>
+                        </li>
+                        <li>
+                            <a href="/projects/#passive-iot-network-mapper">IoT privacy research</a>
+                            <p>How encrypted smart-home traffic still reveals what’s happening inside a home. This is now my senior project and master’s thesis.</p>
+                        </li>
+                    </ul>
+                    <p>Outside of class, I’m building a home lab and working toward Security+ and CCNA. I’m happiest doing hands-on network work: designing it, building it, cabling it, and keeping it running.</p>
+                </div>
             </div>
-            <div class="card">
-                <a href="/photography/">
-                <img src="images/yosemite.jpg" alt="Photography" />
-                </a>
-                <p class="label">Photography</p>
+        </section>
+
+        <section class="wrap band" aria-labelledby="photo-title">
+            <div class="rail-row">
+                <h2 class="section-title" id="photo-title">Photography</h2>
+                <div>
+                    <p class="prose">My creative outlet. It helps me slow down, notice details, see the bigger picture, and bring a different perspective to my work.</p>
+                    <div class="photo-strip">
+                        <a href="/photography/"><img src="/images/home/yosemite-800.jpg" width="800" height="533" loading="lazy" alt="Half Dome at sunset framed by pines"></a>
+                        <a href="/photography/"><img src="/images/home/camping-800.jpg" width="800" height="533" loading="lazy" alt="Orange tent in a wildflower meadow below red cliffs"></a>
+                        <a href="/photography/"><img src="/images/home/bali-800.jpg" width="800" height="533" loading="lazy" alt="Manta ray swimming through sunlit water in Bali"></a>
+                    </div>
+                    <a class="more-link" href="/photography/">See the gallery</a>
+                </div>
             </div>
-            <div class="card">
-                <a href="/resume/">
-                <img src="images/camping.jpg" alt="Resume" />
-                </a>
-                <p class="label">Resume</p>
-            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap site-footer__inner">
+            <p class="meta">© <span data-year>2026</span> Hudson Schmidt</p>
+            <ul class="site-footer__links">
+                <li><a href="https://www.linkedin.com/in/hudson-schmidt" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://github.com/hudsonschmidt" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="/resume/">Resume</a></li>
+            </ul>
         </div>
+    </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js?v=2"></script>
+    <script src="/js/main.js?v=4" defer></script>
 </body>
 </html>
