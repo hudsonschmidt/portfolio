@@ -109,6 +109,14 @@ function openLightbox(index) {
     lightbox.showModal();
 }
 
+// Full-size file missing: show the thumbnail rather than a broken image
+lightboxImg.addEventListener('error', () => {
+    const photo = photos[current];
+    if (!photo || !lightboxImg.getAttribute('src')) return;
+    const thumb = thumbnailUrl(photo.url);
+    if (lightboxImg.src !== thumb) lightboxImg.src = thumb;
+});
+
 lightbox.addEventListener('close', () => {
     const button = document.querySelector(`.gallery__item[data-index="${current}"]`);
     if (button) button.focus();
